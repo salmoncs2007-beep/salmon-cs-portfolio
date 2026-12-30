@@ -33,7 +33,7 @@
     const headerBottom = header.getBoundingClientRect().bottom;
     const section = sections.find(s => {
       const r = s.getBoundingClientRect();
-      return r.top <= headerBottom + 1 && r.bottom > headerBottom + 1;
+      return r.top <= headerBottom + 30 && r.bottom > headerBottom + 30;
     });
     header.classList.toggle('on-light', Boolean(section?.classList.contains('light')));
     if (!reduced.matches) {
