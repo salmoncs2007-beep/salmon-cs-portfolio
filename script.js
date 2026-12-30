@@ -1,5 +1,40 @@
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const dialog = document.querySelector('.portrait-dialog');
+  const portraits = [
+    {src: 'studio-tones.jpg', title: 'Cool & warm tones', alt: 'Paired studio portraits in cool blue and warm tones'},
+    {src: 'studio-suit.jpg', title: 'Studio & suit', alt: 'Paired professional studio and suit portraits'},
+    {src: 'portrait-tech.jpg', title: 'Futuristic portrait', alt: 'Salmon CS in a black suit against a dark blue background'}
+  ];
+  let portraitIndex = 0;
+  let portraitTrigger;
+  const showPortrait = index => {
+    portraitIndex = (index + portraits.length) % portraits.length;
+    const portrait = portraits[portraitIndex];
+    dialog.querySelector('#portrait-title').textContent = portrait.title;
+    const image = dialog.querySelector('.dialog-image');
+    image.src = portrait.src;
+    image.alt = portrait.alt;
+    dialog.querySelector('.dialog-count').textContent = (portraitIndex + 1) + ' / ' + portraits.length;
+  };
+  document.querySelectorAll('[data-portrait]').forEach(button => {
+    button.addEventListener('click', () => {
+      portraitTrigger = button;
+      showPortrait(Number(button.dataset.portrait));
+      dialog.showModal();
+    });
+  });
+  dialog?.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+  dialog?.querySelector('.dialog-prev').addEventListener('click', () => showPortrait(portraitIndex - 1));
+  dialog?.querySelector('.dialog-next').addEventListener('click', () => showPortrait(portraitIndex + 1));
+  dialog?.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  dialog?.addEventListener('close', () => portraitTrigger?.focus());
+  dialog?.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      showPortrait(portraitIndex + (event.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
   const ns = 'http://www.w3.org/2000/svg';
   const svg = (view, body) => '<svg xmlns="' + ns + '" viewBox="' + view + '" fill="none" aria-hidden="true">' + body + '</svg>';
   const line = (x1, y1, x2, y2, extra = '') => '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" ' + extra + '/>';

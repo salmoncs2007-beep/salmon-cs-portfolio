@@ -134,6 +134,29 @@ h2 { margin: 0; font-size: clamp(36px, 4.5vw, 64px); line-height: 1.1; letter-sp
 .art-bar { transform-box: fill-box; transform-origin: bottom; animation: bars 3s ease-in-out infinite alternate; }
 .contact-panel { display: grid; grid-template-columns: 1fr .85fr; gap: clamp(25px, 6vw, 85px); padding: clamp(25px, 5vw, 65px); border: 1px solid #45669480; border-radius: 23px; background: radial-gradient(ellipse at 0 0, #21477980, transparent 55%), linear-gradient(130deg, #14223a, #111727); }
 .contact-panel h2 { margin-bottom: 16px; }
+.portrait-gallery { display: grid; grid-template-columns: 1.45fr .8fr; gap: 18px; }
+.gallery-card { position: relative; display: flex; flex-direction: column; padding: 0; overflow: hidden; min-width: 0; border: 1px solid #53729965; border-radius: 19px; background: #111d30; color: var(--text); text-align: left; cursor: pointer; box-shadow: 0 12px 35px #03091455; }
+.gallery-card img { display: block; width: 100%; height: auto; transition: filter .35s; }
+.gallery-card:hover img { filter: brightness(1.1); }
+.gallery-tech { grid-column: 2; grid-row: 1 / span 2; }
+.gallery-tech img { flex: 1; min-height: 0; height: 0; object-fit: cover; object-position: center 25%; }
+.gallery-label { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 16px 19px; background: linear-gradient(120deg, #172944, #101a2c); border-top: 1px solid var(--line); }
+.gallery-label small, .gallery-label strong { display: block; }
+.gallery-label small { font: 600 10px var(--display); letter-spacing: .16em; color: var(--cyan); margin-bottom: 4px; }
+.gallery-label strong { font: 600 18px var(--display); }
+.gallery-label i { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid #5276a5; border-radius: 50%; color: var(--cyan); font-style: normal; transition: background .2s; }
+.gallery-card:hover .gallery-label i { background: #345581; }
+.portrait-dialog { width: min(880px, calc(100% - 28px)); max-height: 92dvh; padding: 0; border: 1px solid #537299; border-radius: 20px; background: #101a2b; color: var(--text); box-shadow: 0 20px 90px #0009; }
+.portrait-dialog::backdrop { background: #030711dc; backdrop-filter: blur(7px); }
+.dialog-content { padding: clamp(14px, 3vw, 26px); }
+.dialog-header, .dialog-controls { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.dialog-header { margin-bottom: 14px; }
+.dialog-header h3 { margin: 3px 0 0; font-size: clamp(21px, 3vw, 30px); }
+.dialog-image { display: block; width: 100%; max-height: 65dvh; object-fit: contain; border-radius: 10px; background: #080d18; }
+.dialog-controls { margin-top: 14px; color: var(--muted); font-size: 13px; }
+.dialog-controls button, .dialog-close { cursor: pointer; color: var(--text); border: 1px solid #48658c; background: #17263d; border-radius: 10px; padding: 8px 13px; }
+.dialog-close { font-size: 25px; line-height: 1; }
+.dialog-controls button:hover, .dialog-close:hover { border-color: var(--cyan); }
 .contact-links { display: grid; gap: 10px; }
 .contact-links a { display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--line); border-radius: 12px; padding: 13px 16px; background: #0c1729a0; font: 600 15px var(--display); transition: border-color .2s, transform .2s; }
 .contact-links a:hover { transform: translateX(4px); border-color: var(--cyan); }
@@ -154,6 +177,7 @@ h2 { margin: 0; font-size: clamp(36px, 4.5vw, 64px); line-height: 1.1; letter-sp
 @keyframes scan { to { transform: translateY(75px); } }
 @keyframes bars { to { transform: scaleY(.84); } }
 @media (max-width: 900px) {
+  .nav-links { gap: 15px; }
   .hero { min-height: 0; grid-template-columns: 1fr  .9fr; gap: 0; padding-block: 55px 65px; }
   .shell { width: min(100% - 44px, 1180px); }
   .signal-card { padding: 7px 9px; }
@@ -161,6 +185,9 @@ h2 { margin: 0; font-size: clamp(36px, 4.5vw, 64px); line-height: 1.1; letter-sp
   .expertise-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 700px) {
+  .portrait-gallery { grid-template-columns: 1fr; }
+  .gallery-tech { grid-column: auto; grid-row: auto; order: 3; }
+  .gallery-tech img { height: auto; max-height: 480px; object-fit: contain; }
   .shell { width: calc(100% - 36px); }
   .nav { height: 64px; }
   .menu-toggle { display: block; }
