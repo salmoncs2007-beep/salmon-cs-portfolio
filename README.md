@@ -16,6 +16,6 @@ The GitHub repository is connected to Vercel. Changes pushed to `main` deploy au
 
 ## Content
 
-Edit `index.html` for text, links and project status. The animated illustrations and portrait gallery controls are in `script.js`, with layout and motion styles in `styles.css`. The three portraits are stored locally as optimized JPEG files. The resume links to the existing public PDF on the original portfolio.
+Edit `index.html` for text, links and project status. The animated illustrations are in `script.js`, with layout and motion styles in `styles.css`. Optimized portraits are used in the introduction, about and contact sections. The resume links to the existing public PDF on the original portfolio.
 
 Animations respect the system's reduced-motion preference. Project statuses distinguish learning concepts from work in progress.
