@@ -16,7 +16,7 @@ import {
   Wrench,
   X,
 } from "lucide-react";
-import portraitUrl from "./portrait.png?url";
+import portraitUrl from "./portrait.jpg?url";
 
 import deliveryUrl from "./delivery_person.mp4?url";
 import schoolboyUrl from "./schoolboy.mp4?url";
