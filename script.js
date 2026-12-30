@@ -24,14 +24,34 @@
     document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
     document.documentElement.classList.add('js');
   }
-  const sections = [...document.querySelectorAll('main section')];
+  const sections = [...document.querySelectorAll('main > section')];
   const hero = document.querySelector('.hero-sculpture');
   const photo = document.querySelector('.about-photo');
+  const drift = [...document.querySelectorAll('[data-drift]')];
+  function sizePanels() {
+    const headerHeight = header.getBoundingClientRect().height;
+    sections.forEach(section => {
+      // Tall panels remain scrollable until their bottom reaches the viewport.
+      section.style.setProperty('--pin-top', Math.min(headerHeight, innerHeight - section.offsetHeight) + 'px');
+    });
+  }
+  sizePanels();
+  if (!reduced.matches && CSS.supports('position', 'sticky')) {
+    document.documentElement.classList.add('curtains');
+  }
+  if ('ResizeObserver' in window) {
+    const sizes = new ResizeObserver(sizePanels);
+    sections.forEach(section => sizes.observe(section));
+  }
+  reduced.addEventListener('change', () => {
+    document.documentElement.classList.toggle('curtains', !reduced.matches && CSS.supports('position', 'sticky'));
+    sizePanels();
+  });
   let scheduled = false;
   function update() {
     scheduled = false;
     const headerBottom = header.getBoundingClientRect().bottom;
-    const section = sections.find(s => {
+    const section = [...sections].reverse().find(s => {
       const r = s.getBoundingClientRect();
       return r.top <= headerBottom + 30 && r.bottom > headerBottom + 30;
     });
@@ -43,12 +63,16 @@
         const shift = Math.max(-8, Math.min(8, (r.top - innerHeight / 2) * -.025));
         photo.style.setProperty('--photo-shift', shift + 'px');
       }
+      drift.forEach((element, index) => {
+        const x = Math.sin(scrollY * .003 + index * 1.7) * 65 * Number(element.dataset.drift);
+        element.style.setProperty('--drift-x', x.toFixed(2) + 'px');
+      });
     }
   }
   function schedule() {
     if (!scheduled) { scheduled = true; requestAnimationFrame(update); }
   }
   addEventListener('scroll', schedule, {passive: true});
-  addEventListener('resize', schedule, {passive: true});
+  addEventListener('resize', () => { sizePanels(); schedule(); }, {passive: true});
   update();
 })();

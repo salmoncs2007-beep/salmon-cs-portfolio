@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
-  <script src="sculpture.js?v=3" defer></script>
-  <script src="script.js?v=3" defer></script>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script src="sculpture.js?v=4" defer></script>
+  <script src="script.js?v=4" defer></script>
 </head>
 <body>
   <header class="header">
@@ -27,7 +27,8 @@
     </nav>
   </header>
   <main>
-    <section class="hero dark" id="home">
+    <div class="section-anchor" id="home" aria-hidden="true"></div>
+    <section class="hero dark">
       <div class="hero-grid wrap">
         <div class="hero-copy">
           <p class="eyebrow"><span class="dot"></span> CREATIVE DEVELOPER / AI EXPLORER</p>
@@ -45,9 +46,10 @@
       </div>
       <div class="hero-footer wrap"><a href="#about" class="scroll-cue"><span>↓</span> SCROLL TO EXPLORE</a><span>PORTFOLIO / 2026</span></div>
     </section>
-    <section class="about light section" id="about">
+    <div class="section-anchor" id="about" aria-hidden="true"></div>
+    <section class="about light section">
       <div class="wrap">
-        <div class="section-head reveal"><p class="eyebrow"><span class="number">01</span> INTRODUCTION</p><h2 class="display outline-dark">ABOUT ME</h2></div>
+        <div class="section-head reveal"><p class="eyebrow"><span class="number">01</span> INTRODUCTION</p><h2 class="display outline-dark">ABOUT ME</h2><div class="drift-art" data-drift="1" aria-hidden="true"><canvas class="sculpture" data-shape="flower"></canvas><span class="mini-fallback"></span></div></div>
         <div class="about-layout reveal">
           <figure class="about-photo"><img src="about-portrait.jpg" alt="Salmon CS in a blue-lit studio" width="760" height="1024" loading="lazy"></figure>
           <div class="about-text"><h3>Curious by nature.<br>Creative by practice.</h3>
@@ -58,9 +60,10 @@
         </div>
       </div>
     </section>
-    <section class="services dark section" id="services">
+    <div class="section-anchor" id="services" aria-hidden="true"></div>
+    <section class="services dark section">
       <div class="wrap">
-        <div class="section-head reveal"><p class="eyebrow"><span class="number">02</span> WHAT I EXPLORE</p><h2 class="display">SERVICES</h2><p class="section-description">Areas I’m developing through hands-on learning and creative experiments.</p></div>
+        <div class="section-head reveal"><p class="eyebrow"><span class="number">02</span> WHAT I EXPLORE</p><h2 class="display">SERVICES</h2><p class="section-description">Areas I’m developing through hands-on learning and creative experiments.</p><div class="drift-art" data-drift="-1" aria-hidden="true"><canvas class="sculpture" data-shape="heart"></canvas><span class="mini-fallback"></span></div></div>
         <div class="service-grid">
           <article class="service-card reveal"><div class="mini-art"><canvas class="sculpture" data-shape="flower" width="360" height="280"></canvas><span class="mini-fallback"></span></div><span class="card-number">01 / 03</span><h3>AI applications</h3><p>LLM workflows, agents and retrieval-based tools for practical use cases.</p></article>
           <article class="service-card reveal"><div class="mini-art"><canvas class="sculpture" data-shape="ring" width="360" height="280"></canvas><span class="mini-fallback"></span></div><span class="card-number">02 / 03</span><h3>Web experiences</h3><p>Responsive interfaces and full-stack development concepts.</p></article>
@@ -68,9 +71,22 @@
         </div>
       </div>
     </section>
-    <section class="projects light section" id="projects">
+    <div class="section-anchor" id="projects" aria-hidden="true"></div>
+    <section class="projects light section">
       <div class="wrap">
-        <div class="section-head reveal"><p class="eyebrow"><span class="number">03</span> SELECTED WORK</p><h2 class="display outline-dark">PROJECTS</h2><p class="section-description">A selection of experiments, creative work and concepts in development.</p></div>
+        <div class="section-head reveal"><p class="eyebrow"><span class="number">03</span> SELECTED WORK</p><h2 class="display outline-dark">PROJECTS</h2><p class="section-description">A selection of experiments, creative work and concepts in development.</p><div class="drift-art" data-drift="1" aria-hidden="true"><canvas class="sculpture" data-shape="gem"></canvas><span class="mini-fallback"></span></div></div>
+        <div class="work-heading reveal"><p class="eyebrow">CREATIVE VIDEO WORK</p><h3>Watch the work</h3></div>
+        <div class="video-grid">
+          <article class="video-card reveal">
+            <video controls playsinline preload="none" poster="delivery-poster.jpg" aria-label="Delivery Person Video"><source src="delivery_person.mp4" type="video/mp4">Your browser does not support video playback.</video>
+            <div class="project-copy"><p class="card-number">AI VIDEO CREATION / GOOGLE FLOW</p><h3>Delivery Person Video</h3><p>An AI-generated delivery scene incorporating a face-based representation of myself.</p></div>
+          </article>
+          <article class="video-card reveal">
+            <video controls playsinline preload="none" poster="schoolboy-poster.jpg" aria-label="Animated Schoolboy Video"><source src="schoolboy.mp4" type="video/mp4">Your browser does not support video playback.</video>
+            <div class="project-copy"><p class="card-number">AI ANIMATION / GOOGLE FLOW</p><h3>Animated Schoolboy Video</h3><p>An animated story featuring a schoolboy character, created with Google Flow.</p></div>
+          </article>
+        </div>
+        <div class="work-heading reveal"><p class="eyebrow">TECHNICAL EXPLORATIONS</p><h3>Projects in progress</h3></div>
         <div class="project-grid">
           <article class="project-card reveal"><div class="project-art art-traffic"><div class="diagram traffic-diagram" aria-hidden="true"><span></span><span></span><span></span></div></div><div class="project-copy"><p class="card-number">01 / IN DEVELOPMENT</p><h3>Intelligent Traffic Monitoring</h3><p>Video experiments with road-user detection, tracking and counting using Python and OpenCV.</p></div></article>
           <article class="project-card reveal"><div class="project-art art-agent"><canvas class="sculpture" data-shape="knot" width="400" height="250" aria-hidden="true"></canvas><span class="mini-fallback"></span></div><div class="project-copy"><p class="card-number">02 / EXPLORATION</p><h3>Agentic AI Workflows</h3><p>Exploring agents, tool calling and multi-step automation.</p></div></article>
@@ -81,7 +97,8 @@
         </div>
       </div>
     </section>
-    <section class="contact dark section" id="contact">
+    <div class="section-anchor" id="contact" aria-hidden="true"></div>
+    <section class="contact dark section">
       <div class="wrap contact-layout reveal"><div><p class="eyebrow"><span class="number">04</span> GET IN TOUCH</p><h2 class="display">LET'S TALK.</h2><p>Open to entry-level opportunities and creative collaborations.</p><a class="pill" href="mailto:salmoncs2007@gmail.com">Contact me <span aria-hidden="true">↗</span></a></div>
         <div class="contact-details"><div class="signature"><img src="contact-portrait.jpg" alt="" width="760" height="1024" loading="lazy"><span>Salmon CS</span></div><div class="socials"><a href="https://www.linkedin.com/in/salmon-cs-18409643a" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://github.com/salmoncs2007-beep" target="_blank" rel="noreferrer">GitHub ↗</a><a href="mailto:salmoncs2007@gmail.com">Email ↗</a></div></div>
       </div>

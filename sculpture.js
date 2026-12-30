@@ -23,18 +23,42 @@
       const r = .78+.27*Math.cos(v);
       return [r*Math.cos(u),r*Math.sin(u),.27*Math.sin(v)];
     },
+    heart: (u,v) => {
+      const x=16*Math.pow(Math.sin(u),3)/16;
+      const y=(13*Math.cos(u)-5*Math.cos(2*u)-2*Math.cos(3*u)-Math.cos(4*u))/16;
+      const r=Math.cos(v);
+      return [x*r,(y+.12)*r,.43*Math.sin(v)];
+    },
     orb: (u,v) => {
       const r = 1 + .08*Math.cos(7*u)*Math.sin(v)*Math.sin(v);
       return [r*Math.cos(u)*Math.sin(v),r*Math.sin(u)*Math.sin(v),r*Math.cos(v)];
     }
   };
   const meshes = new Map();
+  function crystalCluster() {
+    const positions=[], normals=[], indices=[];
+    function triangle(a,b,c) {
+      const n=norm(cross(sub(b,a),sub(c,a)));
+      for(const p of [a,b,c]) { indices.push(indices.length); positions.push(...p); normals.push(...n); }
+    }
+    for(const [x,y,s,tilt] of [[0,0,1,.12],[-.58,-.27,.58,-.30],[.53,-.25,.65,.38]]) {
+      const point=(a,h,r)=>[x+s*(r*Math.cos(a)+h*tilt),y+s*h,s*r*Math.sin(a)];
+      const tip=point(0,1.05,0), bottom=point(0,-.94,0);
+      for(let i=0;i<6;i++) {
+        const a=i*TAU/6,b=(i+1)*TAU/6;
+        const p=point(a,.34,.39),q=point(b,.34,.39),r=point(a,-.49,.32),t=point(b,-.49,.32);
+        triangle(tip,p,q); triangle(p,r,q); triangle(q,r,t); triangle(r,bottom,t);
+      }
+    }
+    return {positions:new Float32Array(positions),normals:new Float32Array(normals),indices:new Uint16Array(indices)};
+  }
   function mesh(kind) {
     if (meshes.has(kind)) return meshes.get(kind);
+    if (kind === 'gem') { const data=crystalCluster(); meshes.set(kind,data); return data; }
     const f = surfaces[kind] || surfaces.ring, U = kind === 'knot' ? 220 : 112, V = 36;
     const positions = [], normals = [], indices = [];
     for (let i=0;i<=U;i++) for (let j=0;j<=V;j++) {
-      const u=i/U*TAU, v=j/V*(kind === 'orb' ? Math.PI : TAU);
+      const u=i/U*TAU, v=kind === 'heart' ? (j/V-.5)*Math.PI : j/V*(kind === 'orb' ? Math.PI : TAU);
       const p=f(u,v), du=sub(f(u+.0001,v),f(u-.0001,v)), dv=sub(f(u,v+.0001),f(u,v-.0001));
       positions.push(...p); normals.push(...norm(cross(du,dv)));
       if(i<U && j<V) {
@@ -99,8 +123,10 @@
     const a=Math.cos(x),b=Math.sin(x),c=Math.cos(y),d=Math.sin(y),e=Math.cos(z),f=Math.sin(z);
     return new Float32Array([e*c,f*c,-d,e*d*b-f*a,f*d*b+e*a,c*b,e*d*a+f*b,f*d*a-e*b,c*a]);
   }
-  function init(canvas) {
-    const gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false});
+  function init() {
+    // One WebGL surface serves every visible sculpture, including on mobile.
+    const surface=document.createElement('canvas');
+    const gl=surface.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false});
     if(!gl) return null;
     const shader=(type,source) => {
       const s=gl.createShader(type); gl.shaderSource(s,source); gl.compileShader(s);
@@ -132,9 +158,12 @@
         gl.drawElements(gl.TRIANGLES,b.count,gl.UNSIGNED_SHORT,0);
       }
       gl.enable(gl.DEPTH_TEST);
-      return (time,scroll) => {
+      return (canvas,time,scroll) => {
+        const output=canvas.getContext('2d');
+        if(!output) return;
         const dpr=Math.min(devicePixelRatio||1,1.6), w=Math.max(1,Math.round(canvas.clientWidth*dpr)), h=Math.max(1,Math.round(canvas.clientHeight*dpr));
         if(canvas.width!==w || canvas.height!==h) { canvas.width=w; canvas.height=h; }
+        if(surface.width!==w || surface.height!==h) { surface.width=w; surface.height=h; }
         gl.viewport(0,0,w,h); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
         gl.useProgram(program); gl.uniform1f(uniforms.uAspect,w/h);
         const kind=canvas.dataset.shape, hero=canvas.closest('.hero-sculpture');
@@ -143,28 +172,29 @@
           draw('flower',rotation(.35,time*.0004,.4),[1.52,1.27,-.65],.22,1);
           draw('orb',rotation(0,time*.0003,0),[-1.48,-1.1,-.55],.16,2);
         } else {
-          const palette=kind==='ring'?1:kind==='flower'?2:0;
-          draw(kind,rotation(.45+Math.sin(time*.00045)*.17,-.32+Math.sin(time*.00032)*.22,-.3+Math.sin(time*.00025)*.12),[0,0,0],1,palette);
+          const palette=kind==='ring'||kind==='gem'?1:kind==='flower'?2:0;
+          const scale=kind==='gem'?.87:1;
+          draw(kind,rotation(.45+Math.sin(time*.00045)*.17,-.32+Math.sin(time*.00032)*.22,-.3+Math.sin(time*.00025)*.12),[0,0,0],scale,palette);
         }
+        output.clearRect(0,0,w,h); output.drawImage(surface,0,0);
         canvas.parentElement.classList.add('sculpture-ready');
       };
     } catch(error) { console.warn('3D sculpture unavailable',error); return null; }
   }
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-  const items=[...document.querySelectorAll('canvas[data-shape]')].map(canvas=>({canvas,render:null,visible:false}));
+  const items=[...document.querySelectorAll('canvas[data-shape]')].map(canvas=>({canvas,visible:false}));
   const observer='IntersectionObserver' in window ? new IntersectionObserver(entries=>entries.forEach(e=>{
     const item=items.find(x=>x.canvas===e.target); if(item) item.visible=e.isIntersecting;
   }),{rootMargin:'120px'}) : null;
   items.forEach(item=>{ if(observer) observer.observe(item.canvas); else item.visible=true; });
-  let last=0;
+  let last=0, render;
   function frame(time) {
     requestAnimationFrame(frame);
     if(document.hidden || time-last<32) return;
     last=time;
-    for(const item of items) if(item.visible) {
-      if(!item.render) item.render=init(item.canvas) || (()=>{});
-      item.render(reduce.matches?0:time,Math.min(scrollY/700,1));
-    }
+    if(render === undefined && items.some(item=>item.visible)) render=init() || null;
+    if(render) for(const item of items) if(item.visible)
+      render(item.canvas,reduce.matches?0:time,Math.min(scrollY/700,1));
   }
   requestAnimationFrame(frame);
 })();
