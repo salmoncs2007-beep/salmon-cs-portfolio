@@ -3,112 +3,90 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Salmon CS | AI Engineer &amp; Full-Stack Developer</title>
-  <meta name="description" content="Explore Salmon CS's portfolio of AI engineering, Agentic AI, RAG, computer vision and full-stack development projects.">
-  <meta name="theme-color" content="#080d18">
-  <meta property="og:title" content="SALMON.CS — AI Engineer &amp; Full-Stack Developer">
-  <meta property="og:description" content="A portfolio of AI engineering, creative technology and intelligent software explorations.">
-  <meta property="og:type" content="website">
+  <title>SALMON.CS — Creative Developer & AI Explorer</title>
+  <meta name="description" content="Salmon CS is an aspiring AI and full-stack developer exploring creative software, computer vision and digital experiences.">
+  <meta name="theme-color" content="#080808">
   <link rel="canonical" href="https://salmon-cs-portfolio.vercel.app/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="sculpture.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
-  <canvas id="network" aria-hidden="true"></canvas>
-  <div class="grain" aria-hidden="true"></div>
-  <header class="site-header">
-    <nav class="nav shell" aria-label="Main navigation">
-      <a class="brand" href="#home" aria-label="SALMON.CS home"><span class="brand-mark" aria-hidden="true">S</span>SALMON<span class="accent">.CS</span></a>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation"><span></span><span></span></button>
+  <header class="header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Salmon CS home"><span class="brand-icon">S<span>.</span></span> SALMON<span class="brand-dot">.CS</span></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav-links">Menu <span>☰</span></button>
       <div class="nav-links" id="nav-links">
-        <a href="#about">About</a><a href="#expertise">Expertise</a><a href="#experience">Journey</a><a href="#projects">Projects</a>
-        <a class="nav-cta" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
+        <a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a>
+        <a class="pill" href="#contact">Contact me <span aria-hidden="true">↗</span></a>
       </div>
     </nav>
   </header>
   <main>
-    <section class="hero shell" id="home">
-      <div class="hero-copy">
-        <div class="availability"><span class="live-dot"></span> Open to entry-level opportunities</div>
-        <p class="eyebrow hero-kicker">HELLO, I'M SALMON CS</p>
-        <h1>Engineering the future with <span class="gradient-text">AI</span> &amp; intelligent software.</h1>
-        <p class="lead">I'm an aspiring AI and full-stack developer exploring Agentic AI, LLM applications, RAG systems, computer vision and AI-powered digital experiences.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>
-          <a class="button secondary" href="https://screenshot-to-webpage-820.lovable.app/__l5e/assets-v1/577cbe40-267a-4e70-979e-bbef8d37ad47/salmon_cs_resume.pdf" download="Salmon_CS_Resume.pdf">Download resume <span aria-hidden="true">↓</span></a>
+    <section class="hero dark" id="home">
+      <div class="hero-grid wrap">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot"></span> CREATIVE DEVELOPER / AI EXPLORER</p>
+          <h1><span>HI, I'M</span><span class="outline">SALMON.CS</span></h1>
+          <p class="hero-description">I build digital experiences at the intersection of AI, software and visual creativity.</p>
+          <div class="hero-actions"><a class="pill" href="#contact">Contact me <span aria-hidden="true">↗</span></a><a class="text-link" href="#projects">View projects <span aria-hidden="true">↓</span></a></div>
         </div>
-        <div class="hero-tags" aria-label="Areas of interest"><span>Python</span><span>LLMs</span><span>Agentic AI</span><span>Computer Vision</span></div>
+        <div class="hero-sculpture" aria-hidden="true">
+          <div class="sculpture-glow"></div>
+          <div class="fallback-knot"></div>
+          <canvas class="sculpture" data-shape="knot" width="700" height="650"></canvas>
+          <span class="art-index">FIG. 01 / FORM STUDY</span>
+          <span class="art-cross">✳</span>
+        </div>
       </div>
-      <div class="hero-visual" aria-label="Portrait of Salmon CS surrounded by an animated AI network">
-        <div class="visual-halo" aria-hidden="true"></div>
-        <div class="orbital-art" id="orbital-art" aria-hidden="true"></div>
-        <div class="portrait-frame"><img src="portrait-tech.jpg" alt="Salmon CS in a black suit against a dark blue studio background" width="1086" height="1448" fetchpriority="high"></div>
-        <div class="signal-card signal-ai" aria-hidden="true"><span class="signal-icon">✳</span><span><b>AI / ML</b><small>Learning by building</small></span></div>
-        <div class="signal-card signal-code" aria-hidden="true"><span class="signal-icon code-icon">{ }</span><span><b>FULL STACK</b><small>Digital experiences</small></span></div>
-        <div class="visual-caption" aria-hidden="true"><span class="live-dot"></span> SYSTEM ONLINE <span class="caption-divider">/</span> SALMON.CS</div>
-      </div>
+      <div class="hero-footer wrap"><a href="#about" class="scroll-cue"><span>↓</span> SCROLL TO EXPLORE</a><span>PORTFOLIO / 2026</span></div>
     </section>
-    <div class="ticker" aria-label="Areas of interest"><div class="ticker-track" aria-hidden="true">
-      <span>AGENTIC AI</span><i>✳</i><span>LARGE LANGUAGE MODELS</span><i>✳</i><span>RAG SYSTEMS</span><i>✳</i><span>COMPUTER VISION</span><i>✳</i><span>FULL-STACK ENGINEERING</span><i>✳</i><span>AI MARKETING</span><i>✳</i>
-      <span>AGENTIC AI</span><i>✳</i><span>LARGE LANGUAGE MODELS</span><i>✳</i><span>RAG SYSTEMS</span><i>✳</i><span>COMPUTER VISION</span><i>✳</i><span>FULL-STACK ENGINEERING</span><i>✳</i><span>AI MARKETING</span><i>✳</i>
-    </div></div>
-    <section class="section shell" id="about">
-      <div class="section-heading reveal"><p class="eyebrow section-index"><span>01</span> ABOUT</p><h2>Curiosity is the start.<br><span class="gradient-text">Building is the proof.</span></h2></div>
-      <div class="about-grid reveal">
-        <figure class="about-portrait"><img src="about-portrait.jpg" alt="Salmon CS in a blue-lit studio" width="760" height="1024" loading="lazy"></figure>
-        <div class="about-copy"><p class="about-quote">I’m focused on understanding how intelligent systems work, and turning that knowledge into useful digital products.</p><p>I'm currently developing my skills in AI Full Stack Engineering, Python, computer vision and modern web technologies. My interests are growing toward Agentic AI, LLM-powered applications, Retrieval-Augmented Generation and AI-driven workflows.</p>
-          <p>I enjoy experimenting, learning through projects and connecting technical ideas with real-world problems. My long-term goal is to become an Applied AI Engineer.</p>
-          <div class="principles"><span><b>01</b> Build with curiosity</span><span><b>02</b> Learn by doing</span><span><b>03</b> Keep improving</span></div>
+    <section class="about light section" id="about">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="eyebrow"><span class="number">01</span> INTRODUCTION</p><h2 class="display outline-dark">ABOUT ME</h2></div>
+        <div class="about-layout reveal">
+          <figure class="about-photo"><img src="about-portrait.jpg" alt="Salmon CS in a blue-lit studio" width="760" height="1024" loading="lazy"></figure>
+          <div class="about-text"><h3>Curious by nature.<br>Creative by practice.</h3>
+            <p>I'm Salmon CS, an aspiring AI and full-stack developer exploring Agentic AI, language models, RAG systems and computer vision.</p>
+            <p>Through my AI Full Stack Engineering studies at Invendo AI Academy, I’m learning to turn technical ideas into useful, thoughtful digital products. My goal is to become an Applied AI Engineer.</p>
+            <a class="dark-pill" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>
+          </div>
         </div>
       </div>
     </section>
-    <section class="section tinted" id="expertise">
-      <div class="shell">
-        <div class="section-heading reveal"><p class="eyebrow section-index"><span>02</span> EXPERTISE</p><h2>Areas I'm <span class="gradient-text">exploring.</span></h2><p class="section-intro">A growing toolkit across intelligent applications and modern software development.</p></div>
-        <div class="expertise-grid">
-          <article class="expertise-card reveal"><div class="card-top"><span class="glyph">✳</span><span>01</span></div><h3>AI Engineering</h3><p>Exploring the building blocks of practical AI applications.</p><div class="chips"><span>Agentic AI</span><span>LLMs</span><span>Prompt Engineering</span><span>AI Automation</span></div></article>
-          <article class="expertise-card reveal"><div class="card-top"><span class="glyph">⌘</span><span>02</span></div><h3>LLM &amp; RAG Systems</h3><p>Learning how to ground language models in relevant knowledge and context.</p><div class="chips"><span>RAG</span><span>Embeddings</span><span>Vector Search</span><span>Tool Calling</span></div></article>
-          <article class="expertise-card reveal"><div class="card-top"><span class="glyph">◈</span><span>03</span></div><h3>Full-Stack Development</h3><p>Developing responsive web experiences and understanding application architecture.</p><div class="chips"><span>Python</span><span>JavaScript</span><span>HTML / CSS</span><span>React concepts</span></div></article>
-          <article class="expertise-card reveal"><div class="card-top"><span class="glyph">◎</span><span>04</span></div><h3>Computer Vision</h3><p>Working with image and video processing concepts and object detection workflows.</p><div class="chips"><span>OpenCV</span><span>Detection</span><span>Tracking</span><span>Image Processing</span></div></article>
-          <article class="expertise-card reveal"><div class="card-top"><span class="glyph">↗</span><span>05</span></div><h3>AI-Powered Marketing</h3><p>Exploring ways AI can support content workflows, discovery and campaign operations.</p><div class="chips"><span>AI Content</span><span>SEO</span><span>Automation</span><span>Analytics</span></div></article>
-          <article class="expertise-card reveal"><div class="card-top"><span class="glyph">✧</span><span>06</span></div><h3>Creative AI</h3><p>Experimenting with generative tools for visual storytelling and video creation.</p><div class="chips"><span>Generative AI</span><span>AI Video</span><span>Creative workflows</span></div></article>
+    <section class="services dark section" id="services">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="eyebrow"><span class="number">02</span> WHAT I EXPLORE</p><h2 class="display">SERVICES</h2><p class="section-description">Areas I’m developing through hands-on learning and creative experiments.</p></div>
+        <div class="service-grid">
+          <article class="service-card reveal"><div class="mini-art"><canvas class="sculpture" data-shape="flower" width="360" height="280"></canvas><span class="mini-fallback"></span></div><span class="card-number">01 / 03</span><h3>AI applications</h3><p>LLM workflows, agents and retrieval-based tools for practical use cases.</p></article>
+          <article class="service-card reveal"><div class="mini-art"><canvas class="sculpture" data-shape="ring" width="360" height="280"></canvas><span class="mini-fallback"></span></div><span class="card-number">02 / 03</span><h3>Web experiences</h3><p>Responsive interfaces and full-stack development concepts.</p></article>
+          <article class="service-card reveal"><div class="mini-art"><canvas class="sculpture" data-shape="orb" width="360" height="280"></canvas><span class="mini-fallback"></span></div><span class="card-number">03 / 03</span><h3>Creative AI</h3><p>Visual storytelling, generative media and content workflows.</p></article>
         </div>
-        <p class="note">These are areas of learning and exploration. Skills continue to grow through practical work.</p>
       </div>
     </section>
-    <section class="section shell" id="experience">
-      <div class="section-heading reveal"><p class="eyebrow section-index"><span>03</span> JOURNEY</p><h2>Learning through <span class="gradient-text">experience.</span></h2></div>
-      <div class="timeline">
-        <article class="timeline-item reveal"><div class="timeline-date">CURRENT · LEARNING</div><div><div class="timeline-title"><h3>AI Full Stack Engineering</h3><span class="status">In progress</span></div><h4>Invendo AI Academy</h4><p>Developing practical knowledge in AI engineering, Python, full-stack development and modern AI-powered applications through structured learning and project-based exploration.</p><div class="chips"><span>AI Engineering</span><span>Python</span><span>Full Stack</span></div></div></article>
-        <article class="timeline-item reveal"><div class="timeline-date">2023 — 2025</div><div><h3>Higher Secondary Certificate</h3><h4>Bioscience</h4><p>Completed higher secondary education in the Bioscience stream.</p></div></article>
-      </div>
-      <div class="academy-callout reveal"><span class="glyph" aria-hidden="true">✳</span><div><p class="eyebrow">ACADEMY PROJECT WORK</p><h3>Learning, experimenting, building.</h3><p>Project-based learning and technical explorations connected to my AI Full Stack Engineering journey. Individual project status is shown below.</p></div></div>
-    </section>
-    <section class="section tinted" id="projects">
-      <div class="shell">
-        <div class="section-heading reveal"><p class="eyebrow section-index"><span>04</span> SELECTED WORK</p><h2>Ideas turning into <span class="gradient-text">projects.</span></h2><p class="section-intro">A mix of practical experiments, creative work and concepts I'm developing further.</p></div>
+    <section class="projects light section" id="projects">
+      <div class="wrap">
+        <div class="section-head reveal"><p class="eyebrow"><span class="number">03</span> SELECTED WORK</p><h2 class="display outline-dark">PROJECTS</h2><p class="section-description">A selection of experiments, creative work and concepts in development.</p></div>
         <div class="project-grid">
-          <article class="project-card reveal"><div class="project-art" data-art="traffic" aria-hidden="true"></div><div class="project-info"><div class="project-meta"><span>PROJECT 01</span><span class="status progress">In development</span></div><h3>Intelligent Traffic Monitoring</h3><p>A video-inspection experiment focused on detecting and tracking road users, counting objects and monitoring a zebra-crossing region.</p><div class="chips"><span>Python</span><span>OpenCV</span><span>Object Tracking</span></div></div></article>
-          <article class="project-card reveal"><div class="project-art" data-art="agent" aria-hidden="true"></div><div class="project-info"><div class="project-meta"><span>PROJECT 02</span><span class="status concept">Exploration</span></div><h3>Agentic AI Workflow Concepts</h3><p>Exploring AI agents, tool use and multi-step workflows that can plan and execute useful tasks.</p><div class="chips"><span>LLMs</span><span>Tool Calling</span><span>Automation</span></div></div></article>
-          <article class="project-card reveal"><div class="project-art" data-art="rag" aria-hidden="true"></div><div class="project-info"><div class="project-meta"><span>PROJECT 03</span><span class="status concept">Planned</span></div><h3>RAG Knowledge Assistant</h3><p>Planned document-question-answering concept using retrieval and contextual responses from a knowledge base.</p><div class="chips"><span>LLMs</span><span>Embeddings</span><span>Vector Search</span></div></div></article>
-          <article class="project-card reveal"><div class="project-art" data-art="marketing" aria-hidden="true"></div><div class="project-info"><div class="project-meta"><span>PROJECT 04</span><span class="status concept">Exploration</span></div><h3>AI-Powered Digital Marketing</h3><p>Exploring AI-assisted content creation, SEO workflows, campaign ideas and marketing automation.</p><div class="chips"><span>Generative AI</span><span>SEO</span><span>Workflows</span></div></div></article>
-          <article class="project-card reveal"><div class="project-art" data-art="creative" aria-hidden="true"></div><div class="project-info"><div class="project-meta"><span>PROJECT 05</span><span class="status done">Creative work</span></div><h3>AI Video &amp; Creative Production</h3><p>AI-generated video experiments and animated storytelling using generative creative tools.</p><div class="chips"><span>Google Flow</span><span>Kling AI</span><span>Storytelling</span></div></div></article>
-          <article class="project-card reveal"><div class="project-art" data-art="web" aria-hidden="true"></div><div class="project-info"><div class="project-meta"><span>PROJECT 06</span><span class="status progress">Growing</span></div><h3>Web Experiences</h3><p>Responsive website and interface-building practice, including this personal portfolio.</p><div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></div></article>
+          <article class="project-card reveal"><div class="project-art art-traffic"><div class="diagram traffic-diagram" aria-hidden="true"><span></span><span></span><span></span></div></div><div class="project-copy"><p class="card-number">01 / IN DEVELOPMENT</p><h3>Intelligent Traffic Monitoring</h3><p>Video experiments with road-user detection, tracking and counting using Python and OpenCV.</p></div></article>
+          <article class="project-card reveal"><div class="project-art art-agent"><canvas class="sculpture" data-shape="knot" width="400" height="250" aria-hidden="true"></canvas><span class="mini-fallback"></span></div><div class="project-copy"><p class="card-number">02 / EXPLORATION</p><h3>Agentic AI Workflows</h3><p>Exploring agents, tool calling and multi-step automation.</p></div></article>
+          <article class="project-card reveal"><div class="project-art art-rag"><canvas class="sculpture" data-shape="ring" width="400" height="250" aria-hidden="true"></canvas><span class="mini-fallback"></span></div><div class="project-copy"><p class="card-number">03 / PLANNED</p><h3>RAG Knowledge Assistant</h3><p>A document question-answering concept using retrieval and contextual responses.</p></div></article>
+          <article class="project-card reveal"><div class="project-art art-creative"><canvas class="sculpture" data-shape="flower" width="400" height="250" aria-hidden="true"></canvas><span class="mini-fallback"></span></div><div class="project-copy"><p class="card-number">04 / CREATIVE WORK</p><h3>AI Video & Creative Production</h3><p>Generative video experiments and animated storytelling with creative AI tools.</p></div></article>
+          <article class="project-card reveal"><div class="project-art art-marketing"><div class="diagram bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div><div class="project-copy"><p class="card-number">05 / EXPLORATION</p><h3>AI-Powered Digital Marketing</h3><p>Exploring AI-assisted content, SEO and campaign workflows.</p></div></article>
+          <article class="project-card reveal"><div class="project-art art-web"><canvas class="sculpture" data-shape="orb" width="400" height="250" aria-hidden="true"></canvas><span class="mini-fallback"></span></div><div class="project-copy"><p class="card-number">06 / GROWING</p><h3>Web Experiences</h3><p>Responsive interface-building practice, including this portfolio.</p></div></article>
         </div>
-        <p class="note">Some entries are learning concepts or projects in development. Live demos and source links will be added when available.</p>
       </div>
     </section>
-    <section class="section shell" id="contact">
-      <div class="contact-panel reveal"><div><p class="eyebrow section-index"><span>05</span> CONTACT</p><h2>Have an idea?<br><span class="gradient-text">Let's build it.</span></h2><p>I'm interested in learning, collaborating and exploring opportunities in AI and software development.</p>
-        <div class="contact-signature"><img src="contact-portrait.jpg" alt="" width="760" height="1024" loading="lazy"><span>Salmon CS<small>AI &amp; Full-Stack Developer</small></span></div></div>
-        <div class="contact-links"><a href="mailto:salmoncs2007@gmail.com"><span>Email me<small>salmoncs2007@gmail.com</small></span><b>↗</b></a><a href="https://www.linkedin.com/in/salmon-cs-18409643a" target="_blank" rel="noreferrer"><span>LinkedIn<small>Connect professionally</small></span><b>↗</b></a><a href="https://github.com/salmoncs2007-beep" target="_blank" rel="noreferrer"><span>GitHub<small>Explore code and projects</small></span><b>↗</b></a></div>
+    <section class="contact dark section" id="contact">
+      <div class="wrap contact-layout reveal"><div><p class="eyebrow"><span class="number">04</span> GET IN TOUCH</p><h2 class="display">LET'S TALK.</h2><p>Open to entry-level opportunities and creative collaborations.</p><a class="pill" href="mailto:salmoncs2007@gmail.com">Contact me <span aria-hidden="true">↗</span></a></div>
+        <div class="contact-details"><div class="signature"><img src="contact-portrait.jpg" alt="" width="760" height="1024" loading="lazy"><span>Salmon CS</span></div><div class="socials"><a href="https://www.linkedin.com/in/salmon-cs-18409643a" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://github.com/salmoncs2007-beep" target="_blank" rel="noreferrer">GitHub ↗</a><a href="mailto:salmoncs2007@gmail.com">Email ↗</a></div></div>
       </div>
     </section>
   </main>
-  <footer class="footer shell"><a class="brand" href="#home">SALMON<span class="accent">.CS</span></a><p>Learning, building, and growing toward Applied AI.</p><span>© <span id="year">2026</span> Salmon CS</span><a href="#home">Back to top ↑</a></footer>
+  <footer class="footer dark"><div class="wrap"><span>SALMON.CS © <span id="year">2026</span></span><a href="#home">Back to top ↑</a></div></footer>
 </body>
 </html>

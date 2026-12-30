@@ -1,21 +1,16 @@
 # SALMON.CS Portfolio
 
-A responsive, animated portfolio for an aspiring AI and full-stack developer. Built with HTML, CSS, JavaScript and original SVG illustrations.
+A responsive creative developer portfolio with a dark and light editorial design, original WebGL sculptures, and scroll-linked transitions.
 
 ## Run locally
 
-Use a static server in this folder, for example `python -m http.server 8000`, then open `http://localhost:8000`.
+Serve this folder with a static server, or run `npm run build` to create the production files in `dist/`. No package dependencies are required.
 
-## Build
+## Files
 
-Run `npm run build` or `node build.mjs`. The production files are written to `dist/`.
+- `index.html` contains the portfolio content and navigation.
+- `styles.css` contains the responsive theme and motion styles.
+- `sculpture.js` renders the original WebGL forms with a CSS fallback.
+- `script.js` handles navigation, scroll effects and section reveals.
 
-## Deployment
-
-The GitHub repository is connected to Vercel. Changes pushed to `main` deploy automatically. The build command and output directory are set in `vercel.json`.
-
-## Content
-
-Edit `index.html` for text, links and project status. The animated illustrations are in `script.js`, with layout and motion styles in `styles.css`. Optimized portraits are used in the introduction, about and contact sections. The resume links to the existing public PDF on the original portfolio.
-
-Animations respect the system's reduced-motion preference. Project statuses distinguish learning concepts from work in progress.
+Vercel builds the main branch using `build.mjs`. Motion is reduced when the visitor requests reduced motion in their system settings.
